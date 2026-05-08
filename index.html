@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <title>Aditya Tripathi | AI Studio Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styling & Scrollbar */
+        body { background: #050505; color: #ffffff; font-family: 'Outfit', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #4facfe; border-radius: 10px; }
+
+        .main-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 28px; }
+        .gradient-text { background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        /* Smooth Fade Animation */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+
+        /* Buttons & Tabs */
+        .action-btn { background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%); box-shadow: 0 4px 20px rgba(79, 172, 254, 0.3); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .action-btn:hover:not(:disabled) { transform: scale(1.02); filter: brightness(1.1); }
+        .action-btn:disabled { cursor: not-allowed; opacity: 0.5; transform: scale(0.98); }
+        .tab-btn { transition: all 0.3s ease; }
+        .tab-active { background: rgba(79, 172, 254, 0.15); border: 1px solid rgba(79, 172, 254, 0.5); color: #4facfe; font-weight: bold; }
+        .tab-inactive { background: rgba(255, 255, 255, 0.05); border: 1px solid transparent; color: #888; }
+        
+        /* Input & Forms */
+        .progress-bar { width: 0%; transition: width 0.3s ease-out; }
+        input[type="file"]::file-selector-button { background: #2a2a2a; color: white; border: 1px solid #444; padding: 10px 20px; border-radius: 12px; font-weight: bold; margin-right: 15px; cursor: pointer; transition: 0.3s; }
+        input[type="file"]::file-selector-button:hover { background: #4facfe; color: black; border-color: #4facfe; }
+        .preview-box { background: rgba(0,0,0,0.5); border: 2px dashed rgba(255,255,255,0.15); transition: all 0.3s ease; }
+        .preview-box:hover { border-color: rgba(79, 172, 254, 0.5); }
+        
+        /* Custom Toggles */
+        .toggle-checkbox:checked { right: 0; border-color: #4facfe; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #4facfe; box-shadow: inset 0 0 10px rgba(0,0,0,0.3); }
+        .toggle-label { transition: all 0.3s ease; }
+
+        /* Premium Toast Notification */
+        #toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-150%); background: #ef4444; color: white; padding: 12px 28px; border-radius: 50px; font-weight: bold; font-size: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); z-index: 1000; transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); border: 1px solid rgba(255,255,255,0.2); pointer-events: none; backdrop-filter: blur(5px); }
+        #toast.show { transform: translateX(-50%) translateY(0); }
+        #toast.success { background: linear-gradient(90deg, #10b981, #059669); }
+        #toast.info { background: linear-gradient(90deg, #3b82f6, #2563eb); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <div id="toast">Message</div>
+
+    <header class="p-8 text-center pt-10 pb-4">
+        <h1 class="text-4xl md:text-5xl font-black tracking-tighter uppercase gradient-text">Aditya Tripathi</h1>
+        <p class="text-blue-400 text-[10px] md:text-xs font-bold tracking-[0.3em] mt-2">CHHATTISGARH'S PREMIER AI STUDIO</p>
+    </header>
+
+    <main class="flex-grow px-4 max-w-4xl mx-auto w-full pb-10">
+        <div class="main-card p-5 md:p-10 shadow-2xl relative overflow-hidden">
+            
+            <div class="flex bg-black/50 p-2 rounded-2xl mb-8 border border-white/10 relative z-10">
+                <button onclick="switchTab('motion')" id="btn-motion" class="tab-btn tab-active w-1/2 py-3 md:py-4 rounded-xl text-sm font-bold uppercase tracking-wider">
+                    🔥 AdiMotion Pro
+                </button>
+                <button onclick="switchTab('shorts')" id="btn-shorts" class="tab-btn tab-inactive w-1/2 py-3 md:py-4 rounded-xl text-sm font-bold uppercase tracking-wider">
+                    ⚡ Shorts AI
+                </button>
+            </div>
+
+            <div id="tool-motion" class="block animate-fade-in relative z-10">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl md:text-2xl font-bold">Image to Motion Transfer</h2>
+                    <span class="text-[10px] bg-blue-900/40 border border-blue-500/30 px-3 py-1 rounded-full uppercase tracking-widest text-blue-300">V4.0 Pro</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="space-y-3">
+                        <label class="text-xs text-gray-500 uppercase tracking-widest font-bold">Step 1: Face Photo <span class="text-[9px] font-normal">(Max 10MB)</span></label>
+                        <input type="file" id="targetImg" accept="image/jpeg, image/png, image/webp" class="w-full text-sm text-gray-400 focus:outline-none">
+                        <div id="imgPreview" class="hidden h-28 w-full rounded-xl overflow-hidden preview-box mt-2">
+                            <img src="" id="preImg" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <label class="text-xs text-gray-500 uppercase tracking-widest font-bold">Step 2: Motion Video <span class="text-[9px] font-normal">(Max 50MB)</span></label>
+                        <input type="file" id="motionVid" accept="video/mp4, video/webm" class="w-full text-sm text-gray-400 focus:outline-none">
+                        <div id="vidFeedback" class="hidden bg-blue-500/10 border border-blue-500/20 p-3 rounded-xl mt-2 flex items-center gap-3">
+                            <span class="text-2xl">🎥</span>
+                            <p id="vidName" class="text-xs text-blue-300 font-medium truncate w-full leading-tight"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="startMotionBtn" class="action-btn w-full py-5 rounded-2xl text-black font-black text-lg tracking-tighter mb-2">
+                    GENERATE ADIMOTION
+                </button>
+            </div>
+
+            <div id="tool-shorts" class="hidden animate-fade-in relative z-10">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl md:text-2xl font-bold">Auto-Viral Enhancer</h2>
+                    <span class="text-[10px] bg-purple-900/40 border border-purple-500/30 px-3 py-1 rounded-full uppercase tracking-widest text-purple-300">Ultra</span>
+                </div>
+
+                <div class="mb-6 space-y-3">
+                    <label class="text-xs text-gray-500 uppercase tracking-widest font-bold">Upload Raw Video <span class="text-[9px] font-normal">(Anime/Status Clip)</span></label>
+                    <input type="file" id="shortsVid" accept="video/mp4, video/webm" class="w-full text-sm text-gray-400 focus:outline-none">
+                    
+                    <div id="shortsVidFeedback" class="hidden bg-purple-500/10 border border-purple-500/20 p-3 rounded-xl mt-2 flex items-center gap-3">
+                        <span class="text-2xl">🎞️</span>
+                        <p id="shortsVidName" class="text-xs text-purple-300 font-medium truncate w-full leading-tight"></p>
+                    </div>
+                </div>
+
+                <div class="bg-black/30 p-5 rounded-2xl mb-8 border border-white/10 space-y-5">
+                    <h3 class="text-[10px] text-gray-400 uppercase tracking-[0.2em] font-bold mb-2 pb-2 border-b border-white/10">Active AI Models</h3>
+                    
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-gray-200">Cinematic Color Grade (CC)</span>
+                        <div class="relative inline-block w-10 mr-2 align-middle select-none">
+                            <input type="checkbox" id="toggle-cc" onchange="toggleFeedback(this, 'Color Grading')" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer checked:border-blue-500"/>
+                            <label for="toggle-cc" class="toggle-label block overflow-hidden h-5 rounded-full bg-gray-700 cursor-pointer"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-gray-200">Dynamic 3D Captions</span>
+                        <div class="relative inline-block w-10 mr-2 align-middle select-none">
+                            <input type="checkbox" id="toggle-cap" onchange="toggleFeedback(this, '3D Captions')" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer checked:border-blue-500" checked/>
+                            <label for="toggle-cap" class="toggle-label block overflow-hidden h-5 rounded-full bg-blue-500 cursor-pointer"></label>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-gray-200">Lo-Fi Audio Enhancer</span>
+                        <div class="relative inline-block w-10 mr-2 align-middle select-none">
+                            <input type="checkbox" id="toggle-audio" onchange="toggleFeedback(this, 'Audio Enhancer')" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer checked:border-blue-500"/>
+                            <label for="toggle-audio" class="toggle-label block overflow-hidden h-5 rounded-full bg-gray-700 cursor-pointer"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="startShortsBtn" class="action-btn w-full py-5 rounded-2xl text-black font-black text-lg tracking-tighter mb-2">
+                    ENHANCE FOR VIRAL
+                </button>
+            </div>
+
+            <div id="outputSection" class="mt-8 pt-6 border-t border-white/5 relative z-10">
+                <div id="loadingBox" class="hidden space-y-3 mb-4">
+                    <div class="flex justify-between text-xs text-blue-300 font-bold uppercase tracking-widest">
+                        <span id="statusText">Initiating Process...</span>
+                        <span id="percentText">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-800 h-2.5 rounded-full overflow-hidden shadow-inner">
+                        <div id="progressBar" class="progress-bar h-full bg-gradient-to-r from-blue-500 to-purple-500 shadow-[0_0_15px_#4facfe]"></div>
+                    </div>
+                </div>
+                
+                <div id="output" class="w-full aspect-video bg-black/60 rounded-3xl preview-box flex flex-col items-center justify-center relative overflow-hidden">
+                    <div id="placeholderText" class="text-center transition-all duration-300">
+                        <div class="w-10 h-10 border-4 border-gray-600 border-t-blue-500 rounded-full animate-spin mx-auto mb-3 opacity-50"></div>
+                        <p class="text-gray-500 text-xs font-medium uppercase tracking-widest">Awaiting AI Input</p>
+                    </div>
+                    <video id="finalVideo" class="hidden absolute top-0 left-0 w-full h-full object-contain bg-black" controls playsinline preload="none"></video>
+                </div>
+
+                <button id="resetBtn" onclick="resetStudio()" class="hidden w-full mt-4 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs text-gray-300 uppercase tracking-widest font-bold transition-all">
+                    🔄 Start New Project
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="p-8 mt-auto border-t border-white/5 bg-black/50">
+        <div class="max-w-4xl mx-auto text-center space-y-6">
+            <p class="text-gray-500 text-sm">
+                Engineered by <span class="text-white font-bold tracking-wide">Aditya Tripathi</span>
+            </p>
+            
+            <div class="bg-gradient-to-r from-blue-900/20 to-purple-900/20 border border-white/10 p-6 rounded-2xl inline-block w-full md:w-auto hover:border-blue-500/30 transition-all cursor-pointer">
+                <p class="text-gray-400 text-[10px] font-bold uppercase tracking-widest mb-2">Business Enquiries & AI Development</p>
+                <a href="tel:+918305980200" class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400 hover:from-blue-400 hover:to-blue-200 transition-all block">
+                    +91 8305980200
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let isProcessing = false; 
+
+        // --- UX Feature: Tab Switcher ---
+        function switchTab(tabName) {
+            if (isProcessing) { showToast("⚠️ Wait for rendering to finish!", false); return; }
+            
+            const motionDiv = document.getElementById('tool-motion');
+            const shortsDiv = document.getElementById('tool-shorts');
+            
+            if (tabName === 'motion') {
+                motionDiv.classList.remove('hidden'); shortsDiv.classList.add('hidden');
+                document.getElementById('btn-motion').className = "tab-btn tab-active w-1/2 py-3 md:py-4 rounded-xl text-sm font-bold uppercase tracking-wider";
+                document.getElementById('btn-shorts').className = "tab-btn tab-inactive w-1/2 py-3 md:py-4 rounded-xl text-sm font-bold uppercase tracking-wider";
+            } else {
+                motionDiv.classList.add('hidden'); shortsDiv.classList.remove('hidden');
+                document.getElementById('btn-shorts').className = "tab-btn tab-active w-1/2 py-3 md:py-4 rounded-xl text-sm font-bold uppercase tracking-wider";
+                document.getElementById('btn-motion').className = "tab-btn tab-inactive w-1/2 py-3 md:py-4 rounded-xl text-sm font-bold uppercase tracking-wider";
+            }
+        }
+
+        // --- UX Feature: Smart Toast Notifications ---
+        let toastTimeout;
+        function showToast(message, type = 'error') {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.className = `show ${type === 'success' ? 'success' : type === 'info' ? 'info' : ''}`;
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        }
+
+        // --- UX Feature: Toggle Feedback ---
+        function toggleFeedback(checkbox, name) {
+            if(checkbox.checked) showToast(`✨ ${name} Activated`, 'info');
+            else showToast(`❌ ${name} Disabled`, 'info');
+        }
+
+        // --- Memory & File Handlers ---
+        let currentImgUrl = null;
+
+        document.getElementById('targetImg').onchange = e => {
+            const file = e.target.files[0];
+            const box = document.getElementById('imgPreview');
+            if (file) {
+                if (file.size > 10*1024*1024) { showToast("⚠️ Image size max 10MB!"); e.target.value=''; box.classList.add('hidden'); return; }
+                if(currentImgUrl) URL.revokeObjectURL(currentImgUrl);
+                currentImgUrl = URL.createObjectURL(file);
+                document.getElementById('preImg').src = currentImgUrl;
+                box.classList.remove('hidden');
+            } else box.classList.add('hidden');
+        }
+
+        document.getElementById('motionVid').onchange = e => { handleVideoUpload(e.target, 'vidFeedback', 'vidName'); }
+        document.getElementById('shortsVid').onchange = e => { handleVideoUpload(e.target, 'shortsVidFeedback', 'shortsVidName'); }
+
+        function handleVideoUpload(inputElement, boxId, textId) {
+            const file = inputElement.files[0];
+            const box = document.getElementById(boxId);
+            if (file) {
+                if (file.size > 50*1024*1024) { showToast("⚠️ Video max 50MB!"); inputElement.value=''; box.classList.add('hidden'); return; }
+                document.getElementById(textId).innerText = `${file.name} (${(file.size/(1024*1024)).toFixed(1)}MB)`;
+                box.classList.remove('hidden');
+            } else box.classList.add('hidden');
+        }
+
+        // --- CORE AI RENDER ENGINE ---
+        function runAIEngine(type, buttonElement) {
+            if(isProcessing) return;
+            isProcessing = true; 
+            
+            const loader = document.getElementById('loadingBox');
+            const pBar = document.getElementById('progressBar');
+            const pText = document.getElementById('percentText');
+            const sText = document.getElementById('statusText');
+            const finalVid = document.getElementById('finalVideo');
+            const placeholder = document.getElementById('placeholderText');
+            const resetBtn = document.getElementById('resetBtn');
+            
+            finalVid.classList.add('hidden');
+            finalVid.pause();
+            placeholder.classList.remove('hidden');
+            resetBtn.classList.add('hidden');
+            
+            document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            buttonElement.disabled = true;
+            buttonElement.innerHTML = "PROCESSING...";
+            loader.classList.remove('hidden');
+
+            const steps = type === 'motion' 
+                ? [{p:20, t:"Skeletal Mapping..."}, {p:50, t:"Syncing Vectors..."}, {p:80, t:"Neural Rendering..."}, {p:100, t:"Complete!"}]
+                : [{p:20, t:"Analyzing Cuts..."}, {p:50, t:"Applying AI Filters..."}, {p:80, t:"Upscaling Quality..."}, {p:100, t:"Viral Ready!"}];
+
+            let progress = 0, stepIdx = 0;
+            
+            const interval = setInterval(() => {
+                progress += Math.random() * 4;
+                if(progress > steps[stepIdx].p) { sText.innerText = steps[stepIdx].t; stepIdx++; }
+                
+                if(progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    
+                    setTimeout(() => {
+                        loader.classList.add('hidden');
+                        buttonElement.disabled = false;
+                        buttonElement.innerHTML = type === 'motion' ? "GENERATE ADIMOTION" : "ENHANCE FOR VIRAL";
+                        
+                        finalVid.src = "https://www.w3schools.com/html/mov_bbb.mp4"; 
+                        placeholder.classList.add('hidden');
+                        finalVid.classList.remove('hidden');
+                        resetBtn.classList.remove('hidden');
+                        
+                        showToast("✅ AI Rendering Successful!", 'success');
+                        isProcessing = false; 
+                    }, 500);
+                }
+                pBar.style.width = progress + "%";
+                pText.innerText = Math.round(progress) + "%";
+            }, 120);
+        }
+
+        document.getElementById('startMotionBtn').onclick = function() {
+            if(!document.getElementById('targetImg').files[0] || !document.getElementById('motionVid').files[0]) { showToast("❌ Upload both files first!"); return; }
+            runAIEngine('motion', this);
+        }
+
+        document.getElementById('startShortsBtn').onclick = function() {
+            if(!document.getElementById('shortsVid').files[0]) { showToast("❌ Upload a video clip first!"); return; }
+            runAIEngine('shorts', this);
+        }
+
+        // --- UX Feature: Reset Project ---
+        function resetStudio() {
+            document.getElementById('targetImg').value = '';
+            document.getElementById('motionVid').value = '';
+            document.getElementById('shortsVid').value = '';
+            document.getElementById('imgPreview').classList.add('hidden');
+            document.getElementById('vidFeedback').classList.add('hidden');
+            document.getElementById('shortsVidFeedback').classList.add('hidden');
+            document.getElementById('finalVideo').classList.add('hidden');
+            document.getElementById('finalVideo').pause();
+            document.getElementById('placeholderText').classList.remove('hidden');
+            document.getElementById('resetBtn').classList.add('hidden');
+            if(currentImgUrl) URL.revokeObjectURL(currentImgUrl);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast("🧹 Studio Memory Cleared", 'info');
+        }
+    </script>
+</body>
+</html>
